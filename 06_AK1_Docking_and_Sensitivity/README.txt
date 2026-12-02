@@ -25,8 +25,10 @@ use the docking launcher and a separate new output folder, preserving saved
 results. Complete commands and scientific settings are in the chapter files.
 
 SOFTWARE
-Docking engine: AutoDock Vina 1.2.7, supplied under chapter 01's
-supporting_files/software/. Preparation uses PDBFixer and Meeko 0.8.0.
+Download the AutoDock Vina 1.2.7 Windows executable from the official release:
+https://github.com/forlilab/AutoDock-Vina/releases/tag/v1.2.7
+Analysis of the supplied poses can be prepared without the executable.
+Preparation uses PDBFixer and Meeko 0.8.0.
 The analyses use Python 3.10, NumPy, pandas, SciPy, RDKit, xlsxwriter,
 gemmi and source-specific imports. Workbook-related sources may require
 openpyxl. R sources declare their plotting packages, including ggplot2,
@@ -50,8 +52,13 @@ repair missing atoms with fix_AK1.py before running Meeko receptor preparation.
 Do not remove incomplete residues to bypass preparation errors.
 
 You may add --check-environment to the preparation command to check the selected
-Python. To make a new docking search, add --fresh-docking: the supplied poses
-are retained in reference_docking/ and new searches write into an empty docking/.
+Python. To prepare for a new docking search, run:
+
+python "01_Structure_and_Ligand_Preparations/supporting_files/reproduction/prepare_project.py" --output "C:/path/to/new_working_project" --fresh-docking --vina "C:/path/to/downloaded-vina.exe"
+
+The helper copies your executable to software/vina_win.exe in the working
+project. Supplied poses are retained in reference_docking/, and new searches
+write into an empty docking/.
 
 Run R code through Rscript, not directly as CMD commands. Install missing R
 packages from an R session, or use:
