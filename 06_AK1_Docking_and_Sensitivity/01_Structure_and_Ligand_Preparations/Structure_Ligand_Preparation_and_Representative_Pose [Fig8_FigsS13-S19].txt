@@ -675,6 +675,7 @@ import argparse,json,shutil,os,sys,importlib.util,subprocess
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--output',type=Path,required=True)
+ ap.add_argument('--vina',type=Path,help='Path to a separately downloaded AutoDock Vina 1.2.7 Windows executable')
  ap.add_argument('--fresh-docking',action='store_true',help='Keep supplied poses in reference_docking/ and create an empty docking/ directory')
  ap.add_argument('--check-environment',action='store_true',help='Check the current Python environment before creating files')
  args=ap.parse_args();package=Path(__file__).resolve().parents[3];out=args.output.resolve()
@@ -697,11 +698,17 @@ def main():
   if not (out/rel).resolve().is_relative_to(out):raise SystemExit('Invalid original-layout path: '+rel)
   source_file(src)
  for name,src in overrides.items():source_file(src)
- vina_source=source_file('01_Structure_and_Ligand_Preparation/supporting_files/software/vina_win.exe')
+ vina_source=args.vina.resolve() if args.vina is not None else None
+ if args.fresh_docking and vina_source is None:
+  ap.error('--fresh-docking requires --vina PATH to the AutoDock Vina executable')
+ if vina_source is not None and not vina_source.is_file():
+  ap.error('Vina executable not found: '+str(vina_source))
  out.mkdir(parents=True)
  shutil.copy2(long(Path(__file__).with_name('run_analysis.py')),long(out/'run_analysis.py'))
- vina=out/'software/vina_win.exe';vina.parent.mkdir()
- shutil.copy2(long(vina_source),long(vina))
+ vina=out/'software/vina_win.exe'
+ if vina_source is not None:
+  vina.parent.mkdir()
+  shutil.copy2(long(vina_source),long(vina))
  for rel,src in layout.items():
   dest=Path(long(out/rel));dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(long(source_file(src)),str(dest))
  for name,src in overrides.items():shutil.copy2(long(source_file(src)),long(out/'structures'/name))
