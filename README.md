@@ -15,7 +15,7 @@ Input_Source_Files/
 
 ### KEGG Legacy reference for pathway recurrence
 
-For Figure 4 and Figures S4.1–S4.2, use `msigdbr` version 26.1.0 (MSigDB release 2026.1). If `MSIGDB_KEGG_LEGACY_CACHE.tsv.gz` is absent, both scripts in `02_Pathway_Gene_Recurrence/` retrieve the human `C2 / CP:KEGG_LEGACY` collection through `msigdbr` and save the generated cache beside the GO membership table. The reference directory must be writable. First-time retrieval requires internet access unless `msigdbr` already has the MSigDB data cached locally.
+For Figure 4 and Figures S4.1–S4.2, use `msigdbr` version 26.1.0 (MSigDB release 2026.1). `Input_Source_Files.zip` excludes `MSIGDB_KEGG_LEGACY_CACHE.tsv.gz`. On the first run after extraction, the scripts in `02_Pathway_Gene_Recurrence/` retrieve the human `C2 / CP:KEGG_LEGACY` collection through `msigdbr` and save the generated cache beside the GO membership table. The reference directory must be writable. First-time retrieval requires internet access unless `msigdbr` already has the MSigDB data cached locally.
 
 With the locally cached MSigDB 2026.1 data, both scripts regenerated the original membership table exactly (186 gene sets and 12,801 pathway–gene pairs).
 
