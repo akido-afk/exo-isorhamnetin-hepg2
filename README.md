@@ -4,7 +4,7 @@ This repository contains the analysis code accompanying the manuscript and Suppo
 
 ## Obtain and place the inputs
 
-Download `Input_Source_Files.zip` from the article's supplementary files. Extract its contents directly into the downloaded repository root, preserving the folder names. After extraction, the following folders must exist:
+Download `Input_Source_Files.zip` from the [Zenodo dataset (DOI: 10.5281/zenodo.24749595)](https://doi.org/10.5281/zenodo.24749595). Extract its contents directly into the downloaded repository root, preserving the folder names. After extraction, the following folders must exist:
 
 ```text
 Input_Source_Files/
