@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL D
+# LEGACY DOCKING — PANEL D
 # AK1 multi-seed docking reproducibility
 # Axis scale
 # ============================================================

@@ -2,11 +2,11 @@
 Can native AP5 orientations be recovered, and how do AP5 and ISO docking scores compare?
 
 PAPER PANELS
-Figure 8a: AP5 crystallographic redocking. Figure S14a: ISO versus AP5 ten-search docking-score distributions.
-Figure 8a, Figure S14a
+Figure 9a: AP5 crystallographic redocking. Figure S14a: ISO versus AP5 ten-search docking-score distributions.
+Figure 9a, Figure S14a
 
 CONTENTS
-AP5_Redocking_RMSD_and_Docking_Score_Comparison [Fig8a_FigS14a].txt — source code and execution instructions
+AP5_Redocking_RMSD_and_Docking_Score_Comparison [Fig9a_FigS14a].txt — source code and execution instructions
 code/ — Python, R, batch and PyMOL scripts
 inputs/ — molecular structures and input datasets where applicable
 results/ — saved docking results and numerical analyses

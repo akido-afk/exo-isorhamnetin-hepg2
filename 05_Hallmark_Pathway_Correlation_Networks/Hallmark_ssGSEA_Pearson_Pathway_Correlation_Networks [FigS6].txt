@@ -14,8 +14,8 @@
 # OUTPUT FILES: both panel PNG/PDF files, correlation matrix, edge list and nodes.
 # Manuscript circles and panel lettering are editorial figure annotations.
 #
-# RUN FIGURE 3c FIRST
-# First run Hallmark_ssGSEA [Figure3c].txt in
+# RUN FIGURE 4c FIRST
+# First run Hallmark_ssGSEA [Figure4c].txt in
 # 01_Differential_Expression_and_Hallmark_ssGSEA.
 # It produces ssGSEA_Hallmark_scores.csv in its
 # Hallmark_ssGSEA_Group_Heatmap_Outputs results folder.

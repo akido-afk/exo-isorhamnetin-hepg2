@@ -17,7 +17,7 @@
 # OUTPUTS
 # S8 and S9 heatmaps and evidence tables are written to
 # Signaling_KEA3_S8_S9_Results. The S9 kinase-priority table is copied into
-# Input_Source_Files for the Figure 6 analysis.
+# Input_Source_Files for the Figure 7 analysis.
 # ============================================================================
 
 # --------------------------- User settings -------------------------------
@@ -937,7 +937,7 @@ if (!KEA3_READY) {
   }
 }
 
-# The Figure 6 input tables are available beside All Expressions.txt.
+# The Figure 7 input tables are available beside All Expressions.txt.
 priority_output <- file.path(output_dir, "S9_recomputed_all_kinase_priority_scores.csv")
 if (KEA3_READY) {
   if (!file.exists(priority_output)) stop("S9 priority scores were not generated.")

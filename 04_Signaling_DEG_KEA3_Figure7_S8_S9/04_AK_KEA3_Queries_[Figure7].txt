@@ -17,8 +17,8 @@
 #
 # OUTPUTS
 # The AK-family expression scores and correlation tables are written to
-# AK_KEA3_Figure6_Results. The 6 raw KEA3 JSON response files are also copied
-# into Input_Source_Files for the final Figure 6 analysis.
+# AK_KEA3_Figure7_Results. The 6 raw KEA3 JSON response files are also copied
+# into Input_Source_Files for the final Figure 7 analysis.
 # ============================================================================
 
 options(stringsAsFactors=FALSE)
@@ -33,7 +33,7 @@ expression_file <- normalizePath(file.choose(), winslash="/", mustWork=TRUE)
 if (basename(expression_file) != "All Expressions.txt") stop("Choose All Expressions.txt.")
 input_dir <- dirname(expression_file)
 project_dir <- if (basename(input_dir) == "Input_Source_Files") dirname(input_dir) else input_dir
-output_dir <- file.path(project_dir, "AK_KEA3_Figure6_Results")
+output_dir <- file.path(project_dir, "AK_KEA3_Figure7_Results")
 dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
 save_csv <- function(x,name) utils::write.csv(x,file.path(output_dir,name),row.names=FALSE,na="")
 # ---------- Original 12-array expression matrix ---------------------
@@ -103,8 +103,8 @@ ak_means <- ak_samples %>% group_by(Group) %>%
             .groups = "drop")
 ak_means$Group <- factor(ak_means$Group,
                          levels = c("NC", "Ctrl", "FreeISO", "EXOISO"))
-save_csv(ak_samples, "Figure6a_AK_scores_per_biological_sample.csv")
-save_csv(ak_means, "Figure6a_AK_group_means_FC1p30.csv")
+save_csv(ak_samples, "Figure7a_AK_scores_per_biological_sample.csv")
+save_csv(ak_means, "Figure7a_AK_group_means_FC1p30.csv")
 
 # ---------- Kinase transcript correlations -------------------------------
 # Spearman p uses the standard t approximation with 12 independent arrays,
@@ -134,7 +134,7 @@ all_correlations <- lapply(seq_len(nrow(expr_gene)), function(i) {
 })
 cor_table <- dplyr::bind_rows(all_correlations)
 cor_table$Spearman_FDR_all_tested_genes <- stats::p.adjust(cor_table$Spearman_p, method = "BH")
-save_csv(cor_table, "Figure6c_all_gene_correlations.csv")
+save_csv(cor_table, "Figure7c_all_gene_correlations.csv")
 
 # Generate the 6 gene lists used for the AK-neighbourhood
 # sensitivity analysis. The saved KEA3 responses are fixed reference data. 
@@ -145,7 +145,7 @@ AK_ranked <- cor_table %>%
   filter(is.finite(Spearman_rho),
          !Kinase_symbol %in% c(ak_genes, "CMPK2"))
 save_csv(AK_ranked %>% arrange(desc(Spearman_rho), Kinase_symbol),
-         "Figure6_AK_neighbourhood_gene_correlations.csv")
+         "Figure7_AK_neighbourhood_gene_correlations.csv")
 for (n in c(100L, 150L, 200L)) {
   pos <- AK_ranked %>% arrange(desc(Spearman_rho), Kinase_symbol) %>%
     slice_head(n = n) %>% pull(Kinase_symbol)

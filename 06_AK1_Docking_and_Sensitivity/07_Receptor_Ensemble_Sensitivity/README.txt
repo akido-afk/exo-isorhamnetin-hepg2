@@ -2,11 +2,11 @@
 How does docking change across selected open 7X7S NMR conformers aligned to closed 1Z83?
 
 PAPER PANELS
-Figure 8e–g; Figure S18c–g; Figure S19a,b. These panels cover receptor alignment/opening, docking scores, AP5-region localization, mapped contacts, closed-state footprint retention and Jaccard similarity.
-Figure 8e, Figure 8f, Figure 8g, Figure S18c, Figure S18d, Figure S18e, Figure S18f, Figure S18g, Figure S19a, Figure S19b
+Figure 9e–g; Figure S18c–g; Figure S19a,b. These panels cover receptor alignment/opening, docking scores, AP5-region localization, mapped contacts, closed-state footprint retention and Jaccard similarity.
+Figure 9e, Figure 9f, Figure 9g, Figure S18c, Figure S18d, Figure S18e, Figure S18f, Figure S18g, Figure S19a, Figure S19b
 
 CONTENTS
-Receptor_Ensemble_Docking_and_Contacts [Fig8efg_FigS18cdefg_FigS19ab].txt — source code and execution instructions
+Receptor_Ensemble_Docking_and_Contacts [Fig9efg_FigS18cdefg_FigS19ab].txt — source code and execution instructions
 code/ — Python, R, batch and PyMOL scripts
 inputs/ — molecular structures and input datasets where applicable
 results/ — saved docking results and numerical analyses

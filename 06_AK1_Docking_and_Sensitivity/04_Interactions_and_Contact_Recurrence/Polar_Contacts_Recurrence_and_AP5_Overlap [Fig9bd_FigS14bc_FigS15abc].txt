@@ -1,5 +1,5 @@
 Representative-pose polar contacts, contact recurrence and crystallographic AP5 footprint comparison
-Figure 8b,d; Figure S14b,c; Figure S15a–c. These panels show the representative interaction map, recurrent polar distances, broad/polar contact recurrence and ISO–AP5 footprint overlap.
+Figure 9b,d; Figure S14b,c; Figure S15a–c. These panels show the representative interaction map, recurrent polar distances, broad/polar contact recurrence and ISO–AP5 footprint overlap.
 
 COMPLETE ORIGINAL SOURCE CODE
 
@@ -6443,7 +6443,7 @@ Executable source: code/AK1_panelF_contact_stability.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL F
+# LEGACY DOCKING — PANEL F
 
 # Stability of recurrent AK1–ISO polar contacts
 
@@ -6951,7 +6951,7 @@ Executable source: code/AK1_panelF_contact_stability_v2.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL F
+# LEGACY DOCKING — PANEL F
 
 # Stability of recurrent AK1–ISO polar contacts
 
@@ -7505,7 +7505,7 @@ Executable source: code/AK1_panelG_AP5_ISO_fingerprint.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL G
+# LEGACY DOCKING — PANEL G
 
 # Native AP5 vs isorhamnetin polar-contact fingerprint
 
@@ -13702,7 +13702,7 @@ FILE: code/portable/AK1_panelF_contact_stability.R
 Purpose: Plot mean polar-contact distances with standard-deviation error bars.
 ================================================================================
 # ============================================================
-# FIGURE 8 — PANEL F
+# LEGACY DOCKING — PANEL F
 # Stability of recurrent AK1–ISO polar contacts
 # across the dominant 8-pose cluster
 # ============================================================

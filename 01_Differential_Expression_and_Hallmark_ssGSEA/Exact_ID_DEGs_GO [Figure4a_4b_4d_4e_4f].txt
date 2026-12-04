@@ -40,7 +40,7 @@
 # original analysis. 
 # GO membership is reconstructed using 24 fixed GO Biological Process seeds.
 # Current online GO/GOA releases are not downloaded or substituted, since
-# using a different annotation release could change the Figure 3d counts.
+# using a different annotation release could change the Figure 4d counts.
 #
 # HOW TO RUN THIS CODE?
 # In R, enter: source(file.choose(), encoding = "UTF-8")
@@ -69,13 +69,13 @@
 #   12_R_Session_Info.txt
 #   README_Run_Manifest.txt
 # Plots are saved in Figures as PNG, PDF and TIFF:
-#   Figure3a_Opposite_Direction
-#   Figure3b_Outside_Disease_Signature
-#   Figure3d_GO_Directional_Two_Comparisons
-#   Figure3d_Supplement_Pooled_GO
-#   Figure3e_Restoration_Distributions
-#   Figure3f_Disease_Axis_Regression
-# Figure 3c (Hallmark ssGSEA) is produced by a separate analysis.
+#   Figure4a_Opposite_Direction
+#   Figure4b_Outside_Disease_Signature
+#   Figure4d_GO_Directional_Two_Comparisons
+#   Figure4d_Supplement_Pooled_GO
+#   Figure4e_Restoration_Distributions
+#   Figure4f_Disease_Axis_Regression
+# Figure 4c (Hallmark ssGSEA) is produced by a separate analysis.
 #
 
 # ============================================================================
@@ -252,8 +252,8 @@ write.csv(data.frame(
 
 # 3. Define the FFA disease signature and classify treatment responses.
 # Ctrl vs NC defines one fixed set of disease-associated features.
-# Figure 3a counts treatment DEGs that move opposite to the FFA effect,
-# separately for disease-up and disease-down features. Figure 3b counts
+# Figure 4a counts treatment DEGs that move opposite to the FFA effect,
+# separately for disease-up and disease-down features. Figure 4b counts
 # treatment DEGs that do not belong to that fixed disease signature.
 disease <- contrast$Ctrl_NC$deg
 disease_up <- disease & contrast$Ctrl_NC$log2_effect > 0
@@ -786,7 +786,7 @@ plot_b <- function() {
 }
 # This refers to the the figure annotations on the paper but it can be applied 
 # to any set of genes with some changes.
-# Figure 3d compares EXO-ISO vs Ctrl and Free ISO vs Ctrl as 2
+# Figure 4d compares EXO-ISO vs Ctrl and Free ISO vs Ctrl as 2
 # vertically stacked panels. Each displays the 4 GO categories and a
 # shaded pooled row. Blue bars extend left for downregulated features,
 # red bars extend right for upregulated features. Numbers beside the bars
@@ -815,10 +815,10 @@ plot_go <- function(rows, heading = NULL) {
   text(xx + offset, y, labels = xx, adj = 0, cex = 0.78)
 }
 
-# Use the GO count tables calculated above to draw Figure 3d. The displayed
+# Use the GO count tables calculated above to draw Figure 4d. The displayed
 # comparisons are those against the FFA-treated control, the direct EXO-ISO
 # vs Free ISO comparison remains in the output tables for reference.
-draw_fig3d_comparison <- function(comparison) {
+draw_fig4d_comparison <- function(comparison) {
   ordered_labels <- unname(cat_names)
   raw_counts <- go_counts[go_counts$Comparison == comparison, , drop = FALSE]
   raw_counts <- raw_counts[match(ordered_labels, raw_counts$Category), , drop = FALSE]
@@ -868,8 +868,8 @@ plot_d <- function() {
   on.exit(par(old))
   par(mfrow = c(2, 1), mar = c(4.1, 17, 3.0, 1.5),
       oma = c(0.4, 0.3, 0.5, 0.1), family = "sans", bg = "white")
-  draw_fig3d_comparison("EXO-ISO vs Ctrl")
-  draw_fig3d_comparison("Free ISO vs Ctrl")
+  draw_fig4d_comparison("EXO-ISO vs Ctrl")
+  draw_fig4d_comparison("Free ISO vs Ctrl")
 }
 
 plot_pooled <- function() {
@@ -898,7 +898,7 @@ plot_axis_regression <- function() {
   mtext("Remaining disease-associated expression after treatment",
         side = 3, outer = TRUE, line = 0.1, font = 2)
 }
-# Figure 3e shows the restoration-score distributions for both treatments
+# Figure 4e shows the restoration-score distributions for both treatments
 # over exactly the same 1211 disease-associated features. Dashed reference
 # lines mark no restoration (score 0) and the NC value (score 1), while
 # colored lines indicate the median restoration score for each treatment.
@@ -939,15 +939,15 @@ plot_restoration_histograms <- function() {
              adjustcolor(BLUE, alpha.f = 0.34)), border = NA, bty = "n")
 }
 
-save_plot("Figure3a_Opposite_Direction", 8.3, 5.7, plot_a)
-save_plot("Figure3b_Outside_Disease_Signature", 8.3, 5.7, plot_b)
-save_plot("Figure3d_GO_Directional_Two_Comparisons", 11.5, 11.1, plot_d)
-save_plot("Figure3d_Supplement_Pooled_GO", 9.4, 4.8, plot_pooled)
-# Figure 3f displays disease-axis regression; Figure 3e above displays the
+save_plot("Figure4a_Opposite_Direction", 8.3, 5.7, plot_a)
+save_plot("Figure4b_Outside_Disease_Signature", 8.3, 5.7, plot_b)
+save_plot("Figure4d_GO_Directional_Two_Comparisons", 11.5, 11.1, plot_d)
+save_plot("Figure4d_Supplement_Pooled_GO", 9.4, 4.8, plot_pooled)
+# Figure 4f displays disease-axis regression; Figure 4e above displays the
 # distribution of NC-centered restoration scores.
-save_plot("Figure3e_Restoration_Distributions", 11.2, 6.2,
+save_plot("Figure4e_Restoration_Distributions", 11.2, 6.2,
           plot_restoration_histograms)
-save_plot("Figure3f_Disease_Axis_Regression", 13.4, 6.1,
+save_plot("Figure4f_Disease_Axis_Regression", 13.4, 6.1,
           plot_axis_regression)
 
 # I added these lines so it record the run settings, source checksums and R session details so that

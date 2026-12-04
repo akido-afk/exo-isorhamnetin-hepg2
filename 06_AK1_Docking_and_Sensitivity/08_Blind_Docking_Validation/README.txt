@@ -2,11 +2,11 @@
 Does a whole-protein search recover the targeted nucleotide-region pose families?
 
 PAPER PANELS
-Figure 8h–j; Figure S19c–e. These panels show blind mode-1 RMSD, targeted-versus-blind scores and targeted-family recovery across mode-1 and all retained poses.
-Figure 8h, Figure 8i, Figure 8j, Figure S19c, Figure S19d, Figure S19e
+Figure 9h–j; Figure S19c–e. These panels show blind mode-1 RMSD, targeted-versus-blind scores and targeted-family recovery across mode-1 and all retained poses.
+Figure 9h, Figure 9i, Figure 9j, Figure S19c, Figure S19d, Figure S19e
 
 CONTENTS
-Whole_Protein_Blind_Docking_and_Targeted_Pose_Recovery [Fig8hij_FigS19cde].txt — source code and execution instructions
+Whole_Protein_Blind_Docking_and_Targeted_Pose_Recovery [Fig9hij_FigS19cde].txt — source code and execution instructions
 code/ — Python, R, batch and PyMOL scripts
 inputs/ — molecular structures and input datasets where applicable
 results/ — saved docking results and numerical analyses

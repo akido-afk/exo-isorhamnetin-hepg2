@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL I
+# LEGACY DOCKING — PANEL I
 # AK1 receptor-state sensitivity to crystallographic ZN601
 # ============================================================
 

@@ -1,5 +1,5 @@
 Structure and ligand preparation, binding-box definition and representative-pose selection
-Methods 4.14; preparation supports Figure 8 and Figures S13–S19. Representative-pose selection supports Figure 8b; the representative structural view corresponds to Figure S13b.
+Methods 4.14; preparation supports Figure 9 and Figures S13–S19. Representative-pose selection supports Figure 9b; the representative structural view corresponds to Figure S13b.
 
 COMPLETE ORIGINAL SOURCE CODE
 

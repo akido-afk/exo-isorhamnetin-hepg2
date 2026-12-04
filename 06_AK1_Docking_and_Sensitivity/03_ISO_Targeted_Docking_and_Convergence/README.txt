@@ -2,11 +2,11 @@
 How reproducible are the neutral-isorhamnetin docking poses across ten independent seeds?
 
 PAPER PANELS
-Figure 8c: ten-pose pairwise RMSD and dominant/alternative families. Figure S13a: independently seeded docking scores. Figure S13c: ISO placement relative to the nucleotide-binding region.
-Figure 8c, Figure S13a, Figure S13c
+Figure 9c: ten-pose pairwise RMSD and dominant/alternative families. Figure S13a: independently seeded docking scores. Figure S13c: ISO placement relative to the nucleotide-binding region.
+Figure 9c, Figure S13a, Figure S13c
 
 CONTENTS
-Targeted_Docking_Scores_Clustering_and_Pose_Convergence [Fig8c_FigS13ac].txt — source code and execution instructions
+Targeted_Docking_Scores_Clustering_and_Pose_Convergence [Fig9c_FigS13ac].txt — source code and execution instructions
 code/ — Python, R, batch and PyMOL scripts
 inputs/ — molecular structures and input datasets where applicable
 results/ — saved docking results and numerical analyses

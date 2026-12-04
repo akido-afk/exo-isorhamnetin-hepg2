@@ -2,7 +2,7 @@
 # HALLMARK ssGSEA AND GROUP HEATMAP
 # ==============================================================================
 # This script reproduces the Hallmark pathway analysis and the grouped heatmap
-# in Figure 3c of the EXO-ISO study. The analysis uses normalized Clariom S
+# in Figure 4c of the EXO-ISO study. The analysis uses normalized Clariom S
 # Human microarray expression measurements from the same 4 HepG2 experimental groups:
 # NC, FFA-treated Ctrl, Free ISO and EXO-ISO (3 biological samples each).
 #

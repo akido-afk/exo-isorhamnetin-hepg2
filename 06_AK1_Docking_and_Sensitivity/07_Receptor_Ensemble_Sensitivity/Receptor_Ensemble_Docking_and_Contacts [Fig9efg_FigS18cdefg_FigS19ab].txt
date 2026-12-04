@@ -1,5 +1,5 @@
 Sequence-aligned receptor-ensemble preparation, docking sensitivity and contact-footprint comparison
-Figure 8e–g; Figure S18c–g; Figure S19a,b. These panels cover receptor alignment/opening, docking scores, AP5-region localization, mapped contacts, closed-state footprint retention and Jaccard similarity.
+Figure 9e–g; Figure S18c–g; Figure S19a,b. These panels cover receptor alignment/opening, docking scores, AP5-region localization, mapped contacts, closed-state footprint retention and Jaccard similarity.
 
 COMPLETE ORIGINAL SOURCE CODE
 

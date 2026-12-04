@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL E (CLEAN PAPER VERSION)
+# LEGACY DOCKING — PANEL E (CLEAN PAPER VERSION)
 # Pairwise RMSD heatmap of best AK1–ISO poses across seeds
 # ============================================================
 

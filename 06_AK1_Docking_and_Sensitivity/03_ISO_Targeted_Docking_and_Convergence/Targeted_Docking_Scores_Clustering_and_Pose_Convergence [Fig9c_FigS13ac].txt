@@ -1,5 +1,5 @@
 Targeted isorhamnetin docking, score reproducibility, pose convergence and clustering
-Figure 8c: ten-pose pairwise RMSD and dominant/alternative families. Figure S13a: independently seeded docking scores. Figure S13c: ISO placement relative to the nucleotide-binding region.
+Figure 9c: ten-pose pairwise RMSD and dominant/alternative families. Figure S13a: independently seeded docking scores. Figure S13c: ISO placement relative to the nucleotide-binding region.
 
 COMPLETE ORIGINAL SOURCE CODE
 
@@ -353,7 +353,7 @@ Executable source: code/AK1_panelD_multiseed.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL D
+# LEGACY DOCKING — PANEL D
 
 # AK1 multi-seed docking reproducibility
 
@@ -957,7 +957,7 @@ Executable source: code/AK1_panelD_multiseed_v2.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL D
+# LEGACY DOCKING — PANEL D
 
 # AK1 multi-seed docking reproducibility
 
@@ -1589,7 +1589,7 @@ Executable source: code/AK1_panelE_RMSD_heatmap.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL E
+# LEGACY DOCKING — PANEL E
 
 # Pairwise RMSD heatmap of AK1–ISO best poses
 
@@ -2371,7 +2371,7 @@ Executable source: code/AK1_panelE_RMSD_heatmap_explained.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL E, EXPLANATORY VERSION
+# LEGACY DOCKING — PANEL E, EXPLANATORY VERSION
 
 # Pairwise RMSD among the top-ranked AK1–ISO poses
 
@@ -3455,7 +3455,7 @@ Executable source: code/AK1_panelE_clean_for_paper.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL E (CLEAN PAPER VERSION)
+# LEGACY DOCKING — PANEL E (CLEAN PAPER VERSION)
 
 # Pairwise RMSD heatmap of best AK1–ISO poses across seeds
 

@@ -1,10 +1,10 @@
 # ============================================================================
-# AK-FAMILY EXPRESSION AND KEA3 CONVERGENCE — FIGURE 6a–d
+# AK-FAMILY EXPRESSION AND KEA3 CONVERGENCE — FIGURE 7a–d
 # ============================================================================
 # This script combines the 12-sample AK-family expression score, the directional
 # KEA3 results from Supplementary Figure S9, and the 6 AK-neighbourhood KEA3
 # queries generated from the AK-score correlation analysis.
-# It also performs the specified limma treatment comparisons for Figure 6d.
+# It also performs the specified limma treatment comparisons for Figure 7d.
 #
 # HOW TO RUN THIS CODE?
 # In R or RStudio, enter: source(file.choose(), encoding = "UTF-8")
@@ -17,11 +17,11 @@
 # S9_recomputed_all_kinase_priority_scores.csv, and the 6 AKscore KEA3 JSONs.
 #
 # OUTPUTS
-# Figure 6a–d panels, expression/correlation tables, convergence tables,
+# Figure 7a–d panels, expression/correlation tables, convergence tables,
 # statistical contrasts, file checksums and the R session record.
 # ============================================================================
 
-run_figure6_fc1p30 <- function(expression_file = NULL,
+run_figure7_fc1p30 <- function(expression_file = NULL,
                                integrated_file = NULL,
                                priority_file = NULL,
                                ak_json_files = NULL,
@@ -59,7 +59,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     ak_json_files <- setNames(file.path(input_dir,paste0(ak_queries,".json")),ak_queries)
   required_files <- c(expression_file,integrated_file,priority_file,unname(ak_json_files))
   missing_files <- required_files[!file.exists(required_files)]
-  if (length(missing_files)) stop("Run scripts 01, 02, 03 and 04 before Figure 6. Missing input files:\n",
+  if (length(missing_files)) stop("Run scripts 01, 02, 03 and 04 before Figure 7. Missing input files:\n",
                                   paste(missing_files,collapse="\n"))
   integrated_file <- normalizePath(integrated_file,winslash="/",mustWork=TRUE)
   priority_file <- normalizePath(priority_file,winslash="/",mustWork=TRUE)
@@ -92,10 +92,10 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
       }
     }
   }
-  message("All 9 required Figure 6 input files have been checked.")
+  message("All 9 required Figure 7 input files have been checked.")
 
   if (is.null(output_dir))
-    output_dir <- file.path(dirname(priority_file), "Figure6_FC1p30_Results")
+    output_dir <- file.path(dirname(priority_file), "Figure7_FC1p30_Results")
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   output_dir <- normalizePath(output_dir, winslash = "/", mustWork = TRUE)
   message("Results directory: ", output_dir)
@@ -173,8 +173,8 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
               .groups = "drop")
   ak_means$Group <- factor(ak_means$Group,
                            levels = c("NC", "Ctrl", "FreeISO", "EXOISO"))
-  save_csv(ak_samples, "Figure6a_AK_scores_per_biological_sample.csv")
-  save_csv(ak_means, "Figure6a_AK_group_means_FC1p30.csv")
+  save_csv(ak_samples, "Figure7a_AK_scores_per_biological_sample.csv")
+  save_csv(ak_means, "Figure7a_AK_group_means_FC1p30.csv")
 
   # ---------- Kinase transcript correlations -------------------------------
   # Spearman p uses the standard t approximation with 12 independent arrays,
@@ -204,7 +204,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
   })
   cor_table <- dplyr::bind_rows(all_correlations)
   cor_table$Spearman_FDR_all_tested_genes <- stats::p.adjust(cor_table$Spearman_p, method = "BH")
-  save_csv(cor_table, "Figure6c_all_gene_correlations.csv")
+  save_csv(cor_table, "Figure7c_all_gene_correlations.csv")
 
   # Generate the 6 gene lists used for the AK-neighbourhood
   # sensitivity analysis. The saved KEA3 responses are fixed reference data.
@@ -215,7 +215,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     filter(is.finite(Spearman_rho),
            !Kinase_symbol %in% c(ak_genes, "CMPK2"))
   save_csv(AK_ranked %>% arrange(desc(Spearman_rho), Kinase_symbol),
-           "Figure6_AK_neighbourhood_gene_correlations.csv")
+           "Figure7_AK_neighbourhood_gene_correlations.csv")
   for (n in c(100L, 150L, 200L)) {
     pos <- AK_ranked %>% arrange(desc(Spearman_rho), Kinase_symbol) %>%
       slice_head(n = n) %>% pull(Kinase_symbol)
@@ -281,7 +281,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
   boundary_audit <- ak_ranks %>% group_by(Query_Name, Integrated_Result_Type) %>%
     summarise(N_records = n(), N_position_top50 = sum(Position <= 50L),
               N_numeric_rank_le_50 = sum(Rank <= 50), .groups = "drop")
-  save_csv(boundary_audit, "Figure6b_AK_KEA3_top50_boundary_audit.csv")
+  save_csv(boundary_audit, "Figure7b_AK_KEA3_top50_boundary_audit.csv")
   ak_hit_rows <- ak_ranks[ak_ranks$In_top50, c("Kinase_symbol", "Query_Name"), drop = FALSE]
   ak_hit_rows <- unique(ak_hit_rows)
   ak_hit_rows$Direction <- ifelse(grepl("_POS_", ak_hit_rows$Query_Name), "POS", "NEG")
@@ -291,8 +291,8 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     AK_queries = paste(sort(unique(Query_Name)), collapse = "; "),
     .groups = "drop") %>%
     mutate(AK_stability = pmax(Positive_stability, Negative_stability))
-  save_csv(ak_ranks, "Figure6b_AK_neighbourhood_all_integrated_ranks.csv")
-  save_csv(ak_counts, "Figure6b_AK_neighbourhood_stability.csv")
+  save_csv(ak_ranks, "Figure7b_AK_neighbourhood_all_integrated_ranks.csv")
+  save_csv(ak_counts, "Figure7b_AK_neighbourhood_stability.csv")
 
   # ----------- Read GO-based S8-S9 GLOBAL KEA3 results ---------
   # The S8-S9 workflow supplies 12 FC1p30 KEA3 query results.
@@ -332,8 +332,8 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
               Top50_last_rank = Rank[50L], .groups = "drop")
   if (nrow(global_table_audit) != 24L || any(global_table_audit$N_records < 50L))
     stop("Some KEA3 global integrated query/method tables contain fewer than 50 rows")
-  save_csv(global_table_audit, "Figure6b_FC1p30_global_KEA3_table_audit.csv")
-  save_csv(global_ranks, "Figure6b_FC1p30_global_KEA3_integrated_ranks.csv")
+  save_csv(global_table_audit, "Figure7b_FC1p30_global_KEA3_table_audit.csv")
+  save_csv(global_ranks, "Figure7b_FC1p30_global_KEA3_integrated_ranks.csv")
   source_file_map <- data.frame(
     Source = c("All Expressions", "Global KEA3 integrated", "GO S9 priority",
                rep("AK-neighbourhood raw KEA3", length(ak_queries))),
@@ -342,7 +342,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     MD5 = unname(tools::md5sum(c(expression_file, integrated_file,
                                   priority_file, unname(ak_json_files)))),
     stringsAsFactors = FALSE)
-  save_csv(source_file_map, "Figure6_FC1p30_GO_input_source_audit.csv")
+  save_csv(source_file_map, "Figure7_FC1p30_GO_input_source_audit.csv")
 
   # 2 KEA3 summaries can identify the same kinase within one query. Do not
   # count it twice. The EXO-ISO component comprises the 3 contrasts with
@@ -356,10 +356,10 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                            collapse = "; "),
     Queries_all = paste(sort(Query_Name), collapse = "; "),
     .groups = "drop")
-  save_csv(global_counts, "Figure6b_FC1p30_global_recurrence.csv")
+  save_csv(global_counts, "Figure7b_FC1p30_global_recurrence.csv")
 
   # The S9 priority table is used only as a numerical consistency
-  # check and to supply bubble sizes; Figure 6 candidates are not selected
+  # check and to supply bubble sizes; Figure 7 candidates are not selected
   # from that table's tier labels or priority threshold.
   priority <- utils::read.csv(priority_file, check.names = FALSE)
   if (!all(c("Kinase_symbol", "N_EXOISO_queries_top50", "Priority_score") %in%
@@ -369,15 +369,15 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
   priority$Priority_score <- get_num(priority$Priority_score)
   priority_check <- priority %>%
     left_join(global_counts %>% select(Kinase_symbol, N_EXOISO_queries_top50),
-              by = "Kinase_symbol", suffix = c("_S9", "_Figure6")) %>%
-    mutate(N_EXOISO_queries_top50_Figure6 =
-             blank_zero(N_EXOISO_queries_top50_Figure6))
+              by = "Kinase_symbol", suffix = c("_S9", "_Figure7")) %>%
+    mutate(N_EXOISO_queries_top50_Figure7 =
+             blank_zero(N_EXOISO_queries_top50_Figure7))
   if (any(priority_check$N_EXOISO_queries_top50_S9 !=
-          priority_check$N_EXOISO_queries_top50_Figure6)) {
+          priority_check$N_EXOISO_queries_top50_Figure7)) {
     mismatch <- priority_check %>% filter(N_EXOISO_queries_top50_S9 !=
-                                          N_EXOISO_queries_top50_Figure6)
-    save_csv(mismatch, "Figure6_S9_count_discrepancies.csv")
-    stop("Calculated global KEA3 hits disagree with S9. See Figure6_S9_count_discrepancies.csv")
+                                          N_EXOISO_queries_top50_Figure7)
+    save_csv(mismatch, "Figure7_S9_count_discrepancies.csv")
+    stop("Calculated global KEA3 hits disagree with S9. See Figure7_S9_count_discrepancies.csv")
   }
 
   # ---------- 3 independent converging evidence layers ----------------
@@ -425,7 +425,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                Mapping_status = "Unresolved")
   }
   alias_map <- dplyr::bind_rows(lapply(all_kinases$Kinase_symbol, map_label))
-  save_csv(alias_map, "Figure6_KEA3_expression_symbol_alias_map.csv")
+  save_csv(alias_map, "Figure7_KEA3_expression_symbol_alias_map.csv")
   cor_link <- cor_table %>% rename(Expression_symbol = Kinase_symbol)
 
   # S9's GO-derived labels are metadata for the convergence table, not
@@ -461,10 +461,10 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     arrange(desc(Evidence_class == "Triple convergence"),
             desc(N_EXOISO_queries_top50), desc(AK_stability), Kinase_symbol)
   triple <- convergence %>% filter(Evidence_class == "Triple convergence")
-  save_csv(convergence, "Figure6b_FC1p30_all_convergence_evidence.csv")
-  save_csv(triple, "Figure6b_FC1p30_triple_convergence_candidates.csv")
+  save_csv(convergence, "Figure7b_FC1p30_all_convergence_evidence.csv")
+  save_csv(triple, "Figure7b_FC1p30_triple_convergence_candidates.csv")
 
-  # ---------- Figure 6a: 4 group means, no error bars -------------------
+  # ---------- Figure 7a: 4 group means, no error bars -------------------
   p_a <- ggplot(ak_means, aes(x = Group, y = Mean_AK_family_score, fill = Group)) +
     geom_hline(yintercept = 0, linewidth = 0.35, colour = "#505050") +
     geom_col(width = 0.67, colour = "#2E3135", linewidth = 0.4) +
@@ -480,7 +480,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     theme_classic(base_size = 11) +
     theme(plot.title = element_text(face = "bold", size = 12), axis.text.x = element_text(size = 9))
 
-  # ---------- Figure 6b: KEA3 convergence -------------------------------
+  # ---------- Figure 7b: KEA3 convergence -------------------------------
   # To prevent hundreds of overlapping points, show each triple candidate
   # and the highest-ranked representative within other occupied grid cells.
   # The accompanying full CSV retains every kinase and its evidence class.
@@ -522,8 +522,8 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
           legend.position = "right", legend.title = element_text(size = 8),
           legend.text = element_text(size = 7), axis.title = element_text(size = 9))
 
-  # ---------- Figure 6c: transcriptional association ----------------------
-  # The original 15 Figure 6c kinases are retained. Newly qualifying triple
+  # ---------- Figure 7c: transcriptional association ----------------------
+  # The original 15 Figure 7c kinases are retained. Newly qualifying triple
   # candidates are included so the displayed evidence covers every relevant
   # fixed list. Every selected gene and its criterion is written to CSV.
   original_15 <- c("GSK3A", "MARK3", "TLK1", "EPHA5", "MTOR", "PLK1",
@@ -533,16 +533,16 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
   panel_c <- convergence %>% filter(Kinase_symbol %in% display_symbols,
                                      is.finite(Spearman_rho)) %>%
     mutate(Origin = ifelse(Kinase_symbol %in% original_15,
-                            "Original Figure 6c", "New FC1.3 triple-convergence candidate"),
+                            "Original Figure 7c", "New FC1.3 triple-convergence candidate"),
            Significance = case_when(Spearman_p < 0.001 ~ "***",
                                     Spearman_p < 0.01 ~ "**",
                                     Spearman_p < 0.05 ~ "*", TRUE ~ ""))
   panel_c$Kinase_symbol <- factor(panel_c$Kinase_symbol,
                                    levels = rev(display_symbols))
-  save_csv(panel_c, "Figure6c_FC1p30_displayed_kinases.csv")
+  save_csv(panel_c, "Figure7c_FC1p30_displayed_kinases.csv")
 
   # Export a single workbook with the same substantive data sections as the
-  # Figure 6 analysis, alongside the individual machine-readable CSVs.
+  # Figure 7 analysis, alongside the individual machine-readable CSVs.
   openxlsx::write.xlsx(list(
     AK_sample_scores = ak_samples,
     AK_group_means = ak_means,
@@ -554,7 +554,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     Alias_mapping = alias_map,
     Panel_C_data = panel_c,
     KEA3_input_file_map = source_file_map
-  ), file = file.path(output_dir, "Figure6_FC1p30_results.xlsx"),
+  ), file = file.path(output_dir, "Figure7_FC1p30_results.xlsx"),
   overwrite = TRUE)
   p_c <- ggplot(panel_c, aes(y = Kinase_symbol, x = Spearman_rho)) +
     geom_vline(xintercept = c(-0.60, 0.60), linetype = 2,
@@ -589,14 +589,14 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                     width = width, height = height, units = "in",
                     dpi = 300, bg = "white", limitsize = FALSE)
   }
-  write_plot(p_a, "Figure6a_AK_group_means_FC1p30", 6.7, 4.2)
-  write_plot(p_b, "Figure6b_KEA3_convergence_FC1p30", 9.4, 5.4)
-  write_plot(p_c, "Figure6c_transcript_associations_FC1p30", 9.5, 6.6)
+  write_plot(p_a, "Figure7a_AK_group_means_FC1p30", 6.7, 4.2)
+  write_plot(p_b, "Figure7b_KEA3_convergence_FC1p30", 9.4, 5.4)
+  write_plot(p_c, "Figure7c_transcript_associations_FC1p30", 9.5, 6.6)
   # Retain the original 3-panel figure alongside the expanded version.
-  write_plot(combined, "Figure6_combined_ABC_FC1p30", 15.2, 11.3)
+  write_plot(combined, "Figure7_combined_ABC_FC1p30", 15.2, 11.3)
 
-  # ---------- Figure 6d: treatment contrasts in convergent kinases ---------
-  # Candidate genes come directly from Figure 6b. No names or candidate count
+  # ---------- Figure 7d: treatment contrasts in convergent kinases ---------
+  # Candidate genes come directly from Figure 7b. No names or candidate count
   # are specified here: the same convergence criteria determine the panel.
   selected <- triple %>%
     select(Kinase_symbol, Expression_symbol, Mapping_status,
@@ -604,7 +604,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
            Evidence_class) %>%
     distinct(Kinase_symbol, .keep_all = TRUE)
   if (!nrow(selected)) {
-    stop("Figure 6b identified no triple-convergence candidates for Figure 6d.")
+    stop("Figure 7b identified no triple-convergence candidates for Figure 7d.")
   }
   if (anyNA(selected$Expression_symbol) ||
       any(!nzchar(selected$Expression_symbol))) {
@@ -615,16 +615,16 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
   }
   if (anyDuplicated(selected$Expression_symbol)) {
     stop("Multiple selected kinase labels map to the same expression gene. ",
-         "Resolve these aliases before fitting Figure 6d.")
+         "Resolve these aliases before fitting Figure 7d.")
   }
   if (!all(selected$Expression_symbol %in% rownames(expr_gene))) {
     stop("Missing selected expression genes: ",
          paste(setdiff(selected$Expression_symbol, rownames(expr_gene)),
                collapse = ", "))
   }
-  save_csv(selected, "Figure6d_FC1p30_selected_triple_convergence.csv")
+  save_csv(selected, "Figure7d_FC1p30_selected_triple_convergence.csv")
 
-  # The Figure 6 expression matrix already averages the log2 measurements of
+  # The Figure 7 expression matrix already averages the log2 measurements of
   # all TAC features assigned to each gene within each biological sample.
   # Record those source features, including multiply annotated transcript IDs.
   annotated_symbols <- strsplit(toupper(as.character(tac[["Gene Symbol"]])),
@@ -642,14 +642,14 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                Aggregation = "Mean log2 expression across annotated TAC features",
                stringsAsFactors = FALSE)
   }))
-  save_csv(feature_map, "Figure6d_FC1p30_TAC_feature_mapping.csv")
+  save_csv(feature_map, "Figure7d_FC1p30_TAC_feature_mapping.csv")
 
   # Fit all measured genes to estimate moderated variances from the full array.
   # The display is restricted only after the 3 contrasts are fitted.
   # Each of NC, Ctrl, FreeISO and EXOISO contributes 3 biological samples.
   treatment <- factor(group_names, levels = c("NC", "Ctrl", "FreeISO", "EXOISO"))
   if (!identical(as.integer(table(treatment)), rep(3L, 4L))) {
-    stop("Figure 6d requires three biological samples in each treatment group.")
+    stop("Figure 7d requires three biological samples in each treatment group.")
   }
   design_d <- stats::model.matrix(~ 0 + treatment)
   colnames(design_d) <- levels(treatment)
@@ -696,7 +696,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                                "Higher in first group", "Lower in first group")
   panel_d$P_label <- ifelse(panel_d$P_value < 0.001, "p<0.001",
                              sprintf("p=%.3f", panel_d$P_value))
-  save_csv(panel_d, "Figure6d_FC1p30_limma_treatment_contrasts.csv")
+  save_csv(panel_d, "Figure7d_FC1p30_limma_treatment_contrasts.csv")
 
   # The coefficients must agree with the observed between-group mean
   # differences. This check also verifies contrast signs and sample ordering.
@@ -709,7 +709,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                            drop = FALSE]),
                stringsAsFactors = FALSE)
   }))
-  save_csv(group_means_d, "Figure6d_FC1p30_mean_expression_by_group.csv")
+  save_csv(group_means_d, "Figure7d_FC1p30_mean_expression_by_group.csv")
   group_mean_matrix <- sapply(levels(treatment), function(grp) {
     rowMeans(expr_gene[selected$Expression_symbol, treatment == grp,
                        drop = FALSE])
@@ -727,11 +727,11 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     expected <- expected_d[check_rows$Kinase_symbol, contrast_name]
     if (!isTRUE(all.equal(unname(observed), unname(expected),
                           tolerance = 1e-8))) {
-      stop("Figure 6d limma contrasts do not match group means: ", contrast_name)
+      stop("Figure 7d limma contrasts do not match group means: ", contrast_name)
     }
   }
 
-  # Panel 6d is rendered as a heatmap for easier visual comparison across the
+  # Panel 7d is rendered as a heatmap for easier visual comparison across the
   # 3 direct treatment contrasts. Genes are ordered by the EXO-ISO vs Ctrl
   # log2 fold change, from most upregulated to most downregulated.
   order_exo_ctrl <- panel_d %>%
@@ -785,10 +785,10 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
           legend.text = element_text(size = 8),
           plot.caption = element_text(size = 8, hjust = 0))
 
-  write_plot(p_d, "Figure6d_FC1p30_treatment_contrasts", 10.8,
+  write_plot(p_d, "Figure7d_FC1p30_treatment_contrasts", 10.8,
              max(4.9, 2.3 + nrow(selected) * 0.46))
 
-  # ---------- Complete Figure 6: panels a, b, c and d ----------------------
+  # ---------- Complete Figure 7: panels a, b, c and d ----------------------
   # Place the 2 summary plots together at the top, followed by the full-width
   # correlation plot and treatment-effect heatmap. This keeps gene names and
   # numerical heatmap labels legible at publication size.
@@ -807,18 +807,18 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
   # PDF preserves vector text and graphics and PNG is provided for convenient
   # inspection and use in presentations. The combined filename
   # for compatibility with existing figure inventories.
-  combined_name <- "Figure6_ABCD_FC1p30_all_panels"
+  combined_name <- "Figure7_ABCD_FC1p30_all_panels"
   write_plot(combined_abcd, combined_name, combined_width, combined_height)
   for (extension in c("pdf", "png")) {
     original <- file.path(output_dir, paste0(combined_name, ".", extension))
-    additional_plot <- file.path(output_dir, paste0("Figure6_combined_FC1p30.", extension))
+    additional_plot <- file.path(output_dir, paste0("Figure7_combined_FC1p30.", extension))
     if (!file.copy(original, additional_plot, overwrite = TRUE)) {
       stop("Could not save the combined figure as ", additional_plot)
     }
   }
-  message("Complete Figure 6 (a-d): ",
+  message("Complete Figure 7 (a-d): ",
           file.path(output_dir, paste0(combined_name, ".pdf")))
-  message("Complete Figure 6 (a-d): ",
+  message("Complete Figure 7 (a-d): ",
           file.path(output_dir, paste0(combined_name, ".png")))
   if (interactive()) print(combined_abcd)
 
@@ -828,7 +828,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     Mean_expression = group_means_d,
     Limma_treatment_contrasts = panel_d %>% mutate(Kinase_symbol = as.character(Kinase_symbol),
                                                    Contrast_label = as.character(Contrast_label))
-  ), file = file.path(output_dir, "Figure6d_FC1p30_results.xlsx"),
+  ), file = file.path(output_dir, "Figure7d_FC1p30_results.xlsx"),
   overwrite = TRUE)
 
   # Record exact input checksums and the R package versions used in
@@ -838,7 +838,7 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
                           unname(ak_json_files)))
   checksums <- data.frame(File = normalizePath(input_files, mustWork = TRUE),
                           MD5 = unname(tools::md5sum(input_files)))
-  save_csv(checksums, "Figure6_FC1p30_input_checksums.csv")
+  save_csv(checksums, "Figure7_FC1p30_input_checksums.csv")
   writeLines(capture.output(sessionInfo()), file.path(output_dir, "sessionInfo.txt"))
   writeLines(c(
     "DEG cutoff: linear absolute FC >= 1.30; nominal p < 0.05; calculated upstream by S8–S9.",
@@ -854,23 +854,23 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
     "AK neighbourhood evidence: stability >= 2.",
     "Transcript support: |Spearman rho| >= 0.60 and nominal p < 0.05 across 12 independent biological samples.",
     "KEA3 labels mapped to expression symbols using unambiguous org.Hs.eg.db aliases; see mapping CSV.",
-    "Figure 6a: mean only, without SD, SEM or individual sample points.",
-    "Panel 6c: original fifteen genes plus any newly qualifying triple-convergence kinase.",
-    "Panel 6d: all Figure 6b triple-convergence candidates selected automatically, no fixed gene list.",
-    "Panel 6d: three limma treatment contrasts using the 12 biological samples (n=3/group).",
-    "Panel 6d: gene-wise limma models fitted on all expressed genes; BH FDR per contrast across all tested genes.",
-    "Panel 6d: figure rendered as a heatmap of limma log2 fold changes across the three contrasts.",
-    "Panel 6d: genes ordered by EXO-ISO vs Ctrl from most upregulated to most downregulated.",
-    "Panel 6d: full source feature mappings, 95% moderated CIs and nominal p-values are exported.",
-    "Panel 6d: exploratory follow-up in the discovery samples, not independent validation.",
-    "Complete Figure 6: panel a and b in the upper row, panel c and d at full width below.",
+    "Figure 7a: mean only, without SD, SEM or individual sample points.",
+    "Panel 7c: original fifteen genes plus any newly qualifying triple-convergence kinase.",
+    "Panel 7d: all Figure 7b triple-convergence candidates selected automatically, no fixed gene list.",
+    "Panel 7d: three limma treatment contrasts using the 12 biological samples (n=3/group).",
+    "Panel 7d: gene-wise limma models fitted on all expressed genes; BH FDR per contrast across all tested genes.",
+    "Panel 7d: figure rendered as a heatmap of limma log2 fold changes across the three contrasts.",
+    "Panel 7d: genes ordered by EXO-ISO vs Ctrl from most upregulated to most downregulated.",
+    "Panel 7d: full source feature mappings, 95% moderated CIs and nominal p-values are exported.",
+    "Panel 7d: exploratory follow-up in the discovery samples, not independent validation.",
+    "Complete Figure 7: panel a and b in the upper row, panel c and d at full width below.",
     "Complete figure exported in vector PDF and 300 dpi PNG formats.",
     "Gene-level correlations across the same 12 samples may be treatment-group driven; no independent validation or mechanistic claim.",
     "GO-derived annotation labels are provided for interpretation; e.g., annotation of kinase-like domains is not proof of catalytic activity.",
     "All candidate classifications are exploratory and not proof of kinase mechanism."
   ), file.path(output_dir, "METHODS_AND_THRESHOLDS.txt"))
 
-  cat("\nFigure 6 completed in R (FC >= 1.30; panels a-d).\n")
+  cat("\nFigure 7 completed in R (FC >= 1.30; panels a-d).\n")
   cat("Figure files and numerical tables: ", output_dir, "\n", sep = "")
   cat("AK family means:\n")
   print(ak_means)
@@ -884,4 +884,4 @@ run_figure6_fc1p30 <- function(expression_file = NULL,
 
 # All calculations run inside one function. If any input is missing or a check
 # fails, execution stops without producing an incomplete convergence figure.
-figure6_result <- run_figure6_fc1p30()
+figure7_result <- run_figure7_fc1p30()

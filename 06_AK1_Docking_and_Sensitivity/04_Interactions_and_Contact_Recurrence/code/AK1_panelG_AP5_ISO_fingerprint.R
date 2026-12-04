@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL G
+# LEGACY DOCKING — PANEL G
 # Native AP5 vs isorhamnetin polar-contact fingerprint
 # ============================================================
 

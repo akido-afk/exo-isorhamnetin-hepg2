@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL E, EXPLANATORY VERSION
+# LEGACY DOCKING — PANEL E, EXPLANATORY VERSION
 # Pairwise RMSD among the top-ranked AK1–ISO poses
 # ============================================================
 

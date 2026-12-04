@@ -1,5 +1,5 @@
 Whole-protein blind docking and recovery of targeted pose families
-Figure 8h–j; Figure S19c–e. These panels show blind mode-1 RMSD, targeted-versus-blind scores and targeted-family recovery across mode-1 and all retained poses.
+Figure 9h–j; Figure S19c–e. These panels show blind mode-1 RMSD, targeted-versus-blind scores and targeted-family recovery across mode-1 and all retained poses.
 
 COMPLETE ORIGINAL SOURCE CODE
 

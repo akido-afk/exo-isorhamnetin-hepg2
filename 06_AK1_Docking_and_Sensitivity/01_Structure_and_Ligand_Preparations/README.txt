@@ -2,11 +2,11 @@
 How were the 1Z83 chain-A receptor, crystallographic AP5 and isorhamnetin inputs prepared?
 
 PAPER PANELS
-Methods 4.14; preparation supports Figure 8 and Figures S13–S19. Representative-pose selection supports Figure 8b; the representative structural view corresponds to Figure S13b.
+Methods 4.14; preparation supports Figure 9 and Figures S13–S19. Representative-pose selection supports Figure 9b; the representative structural view corresponds to Figure S13b.
 Figure S13b
 
 CONTENTS
-Structure_Ligand_Preparation_and_Representative_Pose [Fig8_FigsS13-S19].txt — source code and execution instructions
+Structure_Ligand_Preparation_and_Representative_Pose [Fig9_FigsS13-S19].txt — source code and execution instructions
 code/ — Python, R, batch and PyMOL scripts
 inputs/ — molecular structures and input datasets where applicable
 results/ — saved docking results and numerical analyses

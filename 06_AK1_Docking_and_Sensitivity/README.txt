@@ -1,13 +1,13 @@
 AK1–ISORHAMNETIN DOCKING: METHODS AND INSTRUCTIONS
 
 The 8 chapters contain the analysis code, molecular inputs, saved results,
-figures and reproduction instructions for Figure 8 and Figures S13–S19.
+figures and reproduction instructions for Figure 9a-j and Figures S13–S19.
 
 
 Each chapter has a README and a method-titled code TXT containing its complete
 source code. The filename ends with the relevant main/SI figure
-references in square brackets, for example [Fig8a_FigS14a]. Consecutive panel letters identify each
-panel: Fig8bd means Figure 8b and 8d; FigS15abc means Figure S15a–c.
+references in square brackets, for example [Fig9a_FigS14a]. Consecutive panel letters identify each
+panel: Fig9bd means Figure 9b and 9d; FigS15abc means Figure S15a–c.
 The executable scripts are in code/.
 The chapter TXT documents contain the input/output references, reproduction
 commands and source listings. They are not a single combined executable script.

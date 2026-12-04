@@ -1,5 +1,5 @@
 AP5 redocking, crystallographic RMSD calculation and AP5–ISO docking-score comparison
-Figure 8a: AP5 crystallographic redocking. Figure S14a: ISO versus AP5 ten-search docking-score distributions.
+Figure 9a: AP5 crystallographic redocking. Figure S14a: ISO versus AP5 ten-search docking-score distributions.
 
 COMPLETE ORIGINAL SOURCE CODE
 

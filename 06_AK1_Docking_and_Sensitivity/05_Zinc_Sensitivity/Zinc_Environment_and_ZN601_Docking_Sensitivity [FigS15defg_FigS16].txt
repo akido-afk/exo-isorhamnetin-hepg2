@@ -9379,7 +9379,7 @@ Executable source: code/AK1_panelI_ZN601_sensitivity.R
 ================================================================================
 # ============================================================
 
-# FIGURE 8 — PANEL I
+# LEGACY DOCKING — PANEL I
 
 # AK1 receptor-state sensitivity to crystallographic ZN601
 

@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL F
+# LEGACY DOCKING — PANEL F
 # Stability of recurrent AK1–ISO polar contacts
 # across the dominant 8-pose cluster
 # ============================================================

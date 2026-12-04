@@ -1,15 +1,15 @@
 # ========================================================================
-# GO KEGG Hallmark Recurrence and Functional Classification Figure 4
+# GO KEGG Hallmark Recurrence and Functional Classification Figure 5
 # ========================================================================
 #
 # WHAT THE ANALYSIS DOES?
-# This script shows the GO, KEGG and Hallmark recurrence analysis we used to prepare Figure 4.
+# This script shows the GO, KEGG and Hallmark recurrence analysis we used to prepare Figure 5.
 #
 # HOW TO RUN THIS CODE?
 # Run in R or RStudio using source(file.choose(), encoding = "UTF-8").
 #
 # This script illustrates the feature-level input from the original TAC files,
-# identifies genes passing the Figure 4 cutoff and examines how often each gene
+# identifies genes passing the Figure 5 cutoff and examines how often each gene
 # appears among the selected biological terms. UP and DOWN genes are analyzed
 # separately, using the same procedure for GO and KEGG term selection.
 #
@@ -25,7 +25,7 @@
 #   source(file.choose(), encoding = "UTF-8")
 # Choose this script, then All Expressions.txt. The other files are sought in
 # nearby input/reference folders, a file dialog opens if one is missing.
-# The code creates the Figure 4-specific evidence CSV from these original files.
+# The code creates the Figure 5-specific evidence CSV from these original files.
 #
 # Analysis: nominal p < 0.05 and absolute linear fold change >= 1.30.
 # GO:BP, GO:MF, GO:CC and KEGG terms are screened for metabolic relevance and
@@ -151,7 +151,7 @@ if (any(abs(pair_exo - mu[["EXO-ISO Avg (log2)"]]) > 1e-8) ||
        "Check that both exports come from the same TAC analysis run.")
 }
 
-# Assemble the fields used by Figure 4. This is a focused evidence table,
+# Assemble the fields used by Figure 5. This is a focused evidence table,
 # It will Keep the established column names so the downstream recurrence steps receive the same type of data.
 evidence <- data.frame(
   ID = samples$ID,
@@ -165,7 +165,7 @@ evidence <- data.frame(
   check.names = FALSE, stringsAsFactors = FALSE
 )
 # Retain TAC's FDR values when available for auditing. DEG selection below
-# still uses the reported nominal p-values, as specified for Figure 4.
+# still uses the reported nominal p-values, as specified for Figure 5.
 if ("FDR P-val" %in% names(pair)) {
   evidence$EXO_vs_Ctrl_FDR <- as_tac_numeric(pair[["FDR P-val"]],
                                              "EXO-vs-Ctrl FDR P-val")
@@ -183,7 +183,7 @@ dir.create(prepared_dir, recursive = TRUE, showWarnings = FALSE)
 input_file <- file.path(prepared_dir, sprintf(
   "08_All_Feature_Analysis_Evidence_%d.csv", nrow(evidence)))
 write.csv(evidence, input_file, row.names = FALSE, na = "")
-message("Prepared Figure 4 expression/statistics table: ", input_file)
+message("Prepared Figure 5 expression/statistics table: ", input_file)
 message("Exact cluster IDs joined: ", nrow(evidence))
 message("Now continuing automatically into directional GO/KEGG/Hallmark analysis.")
 rm(samples, groups, pair)
@@ -212,10 +212,10 @@ write.csv(data.frame(
   Input = c("Per-sample TAC", "Group-mean TAC", "EXO-vs-Ctrl TAC", "Frozen GO"),
   File = c(samples_file, group_file, pair_file, go_file),
   stringsAsFactors = FALSE
-), file.path(out_dir, "Figure4_Source_Provenance.csv"), row.names = FALSE)
+), file.path(out_dir, "Figure5_Source_Provenance.csv"), row.names = FALSE)
 message("Results will be saved in: ", normalizePath(out_dir, winslash = "/"))
 
-# Main Figure 4 settings. Adjust these deliberately if applying the method to
+# Main Figure 5 settings. Adjust these deliberately if applying the method to
 # another dataset as our reported manuscript analysis uses the values below.
 DEG_P_CUTOFF <- 0.05
 DEG_LINEAR_FC <- 1.30
@@ -755,7 +755,7 @@ assign_modules_automatically <- function(gene_vector, go_snapshot, kegg_membersh
 run_direction <- function(dir) {
   genes <- representatives$Gene[representatives$Direction == dir]
   if (!length(genes)) stop("No ",dir," genes pass the DEG criteria.")
-  prefix <- file.path(out_dir,paste0("FIG4_",dir))
+  prefix <- file.path(out_dir,paste0("FIG5_",dir))
 
   # Use the predefined Hallmarks for this direction. GO/KEGG ORA is run
   # against the full tested gene universe, with UP and DOWN analyzed separately.
@@ -900,13 +900,13 @@ up <- run_direction("UP")
 down <- run_direction("DOWN")
 # 7. Save basic run checks and R package versions
 write.csv(data.frame(Metric=c("All_TAC_features","Unambiguous_gene_universe","Pass_FC1p30_feature_total",
-          "UP_rep_genes","DOWN_rep_genes","UP_Figure4_count","DOWN_Figure4_count"),
+          "UP_rep_genes","DOWN_rep_genes","UP_Figure5_count","DOWN_Figure5_count"),
           Value=c(nrow(e),N,sum(e$pass),sum(representatives$Direction=="UP"),sum(representatives$Direction=="DOWN"),nrow(up),nrow(down))),
-          file.path(out_dir,"FINAL_Figure4_Run_QC.csv"),row.names=FALSE)
+          file.path(out_dir,"FINAL_Figure5_Run_QC.csv"),row.names=FALSE)
 writeLines(capture.output(sessionInfo()),file.path(out_dir,"R_sessionInfo.txt"))
 message("Directional recurrence tables saved to: ", normalizePath(out_dir,winslash="/"))
 
-# 8. Draw the 2 Figure 4 recurrence panels
+# 8. Draw the 2 Figure 5 recurrence panels
 # Read the tables calculated during this run. The layout combines gene names,
 # total recurrence bars, hit counts by collection, term membership, functional
 # modules and group-expression Z-scores. 
@@ -973,7 +973,7 @@ short_term_label <- function(label) {
 plot_one_direction <- function(direction) {
   direction <- toupper(direction)
   if (!(direction %in% c("UP", "DOWN"))) stop("Use UP or DOWN")
-  prefix <- file.path(RESULTS, paste0("FIG4_", direction))
+  prefix <- file.path(RESULTS, paste0("FIG5_", direction))
   gene_file <- paste0(prefix, "_TOP50_Gene_Table_With_Modules.csv")
   matrix_file <- paste0(prefix, "_TOP50_Term_Binary_Matrix.csv")
   z_file <- paste0(prefix, "_TOP50_Group_Z.csv")
@@ -1141,7 +1141,7 @@ plot_one_direction <- function(direction) {
       padding = grid::unit(c(4, 6, 4, 4), "mm"))
   }
 
-  outfile <- file.path(OUTPUT, paste0("Fig4_", direction, "_AutoModules_FC1p30"))
+  outfile <- file.path(OUTPUT, paste0("Fig5_", direction, "_AutoModules_FC1p30"))
   # Use a wide layout for readable term names. 
   if (.Platform$OS.type == "windows" && nchar(paste0(outfile, ".tiff")) >= 245L) {
     stop("The result path is too long for reliable Windows graphics export: ",
@@ -1171,7 +1171,7 @@ plot_one_direction <- function(direction) {
     "No gene-specific exceptions or preselected DOWN GO/KEGG terms used.",
     "Modules assigned from full frozen GO/KEGG annotations, not gene names.",
     "Collection annotations, recurrence bars and group Z values are drawn from this analysis."
-  ), file.path(OUTPUT, paste0("FIG4_", direction, "_ANALYSIS_MANIFEST.txt")))
+  ), file.path(OUTPUT, paste0("FIG5_", direction, "_ANALYSIS_MANIFEST.txt")))
   message("SAVED: ", outfile, ".{pdf,png,tiff}")
   message("First module displayed: ", as.character(genes$Module[1]))
   message("First five genes displayed: ", paste(head(labels, 5), collapse = ", "))
@@ -1184,10 +1184,10 @@ plot_one_direction("UP")
 
 # Confirm both PDFs were actually written before reporting completion.
 for (direction in c("DOWN", "UP")) {
-  expected_pdf <- file.path(OUTPUT, paste0("Fig4_", direction,
+  expected_pdf <- file.path(OUTPUT, paste0("Fig5_", direction,
                                           "_AutoModules_FC1p30.pdf"))
   if (!file.exists(expected_pdf) || file.info(expected_pdf)$size < 1000) {
-    stop("Figure 4 output could not be verified: ", expected_pdf, call. = FALSE)
+    stop("Figure 5 output could not be verified: ", expected_pdf, call. = FALSE)
   }
 }
 message("\nDONE. Both plots saved to: ", OUTPUT)

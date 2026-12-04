@@ -1,9 +1,9 @@
 # ========================================================================
-# Limma ROAST AK and Nucleotide Kinase Gene Sets Figure 5
+# Limma ROAST AK and Nucleotide Kinase Gene Sets Figure 6
 # ========================================================================
 #
 # WHAT THE ANALYSIS DOES?
-# This script tests the AK and related nucleotide-kinase gene sets and generates the Figure 5 panels.
+# This script tests the AK and related nucleotide-kinase gene sets and generates the Figure 6 panels.
 #
 # HOW TO RUN THIS CODE?
 # Run in R or RStudio using source(file.choose(), encoding = "UTF-8").
@@ -11,9 +11,9 @@
 # REQUIRED INPUTS AND ANALYTICAL DETAILS
 # ========================================================================
 #
-# Figure 5: adenylate-kinase activity and related nucleotide-kinase gene sets
+# Figure 6: adenylate-kinase activity and related nucleotide-kinase gene sets
 #
-# This script reproduces the microarray-based analyses shown in Figure 5,
+# This script reproduces the microarray-based analyses shown in Figure 6,
 # starting with the original Clariom S Human TAC expression export. The 3
 # panels examine complementary aspects of the same expression dataset:
 #
@@ -108,7 +108,7 @@ root <- if (basename(in_dir) == "input") dirname(in_dir) else in_dir
 # GO memberships are built internally and checked against the online release.
 # Keep output paths short, including on Windows, where deeply nested paths
 # can sometimes prevent figure export.
-out_dir <- file.path(root, "Figure5_ROAST_Results")
+out_dir <- file.path(root, "Figure6_ROAST_Results")
 tables_dir <- file.path(out_dir, "tables")
 plots_dir <- file.path(out_dir, "plots")
 for (d in c(out_dir, tables_dir, plots_dir)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
@@ -164,7 +164,7 @@ build_original_membership <- function() {
     data.frame(Set_Key = key, GO_ID = GENE_SETS$GO_ID[i],
                Display_Name = GENE_SETS$Display_Name[i],
                Gene = genes, Present_on_array = !(genes %in% unmeasured),
-               Source = "MSigDB exact GO ID (original Figure 5 reference)",
+               Source = "MSigDB exact GO ID (original Figure 6 reference)",
                stringsAsFactors = FALSE)
   })
   ans <- do.call(rbind, ans)
@@ -173,7 +173,7 @@ build_original_membership <- function() {
                 dCMP_kinase = 6L, NDP_kinase = 16L, NMP_kinase = 19L)
   observed <- tapply(ans$Present_on_array, ans$Set_Key, sum)
   if (!identical(as.integer(observed[names(expected)]), unname(expected)))
-    stop("Original array-coverage counts are inconsistent with Figure 5.")
+    stop("Original array-coverage counts are inconsistent with Figure 6.")
   ans
 }
 check_msigdb_reference <- function(original, audit_dir) {
@@ -208,7 +208,7 @@ check_msigdb_reference <- function(original, audit_dir) {
     writeLines(c(paste0("Reference: ",MSIGDB_GMT_URL),
                  "Online retrieval failed; the specified membership was used unchanged."),
                file.path(audit_dir,"MSigDB_Online_Check_Provenance.txt"))
-    warning("Online MSigDB check unavailable. The Figure 5 memberships remain unchanged.")
+    warning("Online MSigDB check unavailable. The Figure 6 memberships remain unchanged.")
     return(invisible(status))
   }
   lines <- readLines(file, warn = FALSE, encoding = "UTF-8")
@@ -245,7 +245,7 @@ check_msigdb_reference <- function(original, audit_dir) {
                "An online difference is flagged in the audit, never substituted silently."),
              file.path(audit_dir,"MSigDB_Online_Check_Provenance.txt"))
   if (any(status$Membership_Changed %in% TRUE,na.rm=TRUE))
-    warning("Public MSigDB gene memberships differ from the Figure 5 reference; see online audit.")
+    warning("Public MSigDB gene memberships differ from the Figure 6 reference; see online audit.")
   invisible(status)
 }
 
@@ -271,7 +271,7 @@ rownames(x) <- tac$ID
 write.csv(sample_info, file.path(tables_dir, "01_Original_Sample_Metadata.csv"), row.names = FALSE)
 message("Read ", nrow(x), " original TAC clusters and ", ncol(x), " biological samples.")
 
-# Construct the 5 GO sets used in Figure 5 run.
+# Construct the 5 GO sets used in Figure 6 run.
 sets <- build_original_membership()
 write.csv(sets, file.path(tables_dir, "STEP5_ROAST_GO_gene_set_membership.csv"), row.names = FALSE)
 # Independently consult the fixed official MSigDB release and save the audit.
@@ -363,7 +363,7 @@ contrast_vector <- function(i) {
 write.csv(design, file.path(tables_dir, "06_Limma_Design_Matrix.csv"), row.names = TRUE)
 write.csv(CONTRASTS, file.path(tables_dir, "07_Contrast_Definitions.csv"), row.names = FALSE)
 
-# Figure 5a asks whether the measured adenylate-kinase family shows a
+# Figure 6a asks whether the measured adenylate-kinase family shows a
 # coordinated response in each comparison. ROAST reports Up, Down, mixed,
 # and 2-sided probabilities. The plotted p-value comes from the 2-sided
 # UpOrDown test.
@@ -396,9 +396,9 @@ primary$FDR_Mixed_4contrasts <- p.adjust(primary$P_Mixed, method = "BH")
 primary$Signed_LogP <- ifelse(primary$Direction == "Down", -1, 1) *
   -log10(pmax(primary$P_TwoSided, .Machine$double.xmin))
 primary$Significance <- ifelse(primary$FDR_4contrasts < PANEL_SIGNIFICANCE, "*", "")
-write.csv(primary, file.path(tables_dir, "08_FIG5A_Primary_GO0004017_ROAST.csv"), row.names = FALSE)
+write.csv(primary, file.path(tables_dir, "08_FIG6A_Primary_GO0004017_ROAST.csv"), row.names = FALSE)
 
-# Figure 5c repeats the test for 5 nucleotide-kinase GO functions in
+# Figure 6c repeats the test for 5 nucleotide-kinase GO functions in
 # each of the 4 comparisons. A separate seed makes each run reproducible.
 # The significance stars use BH adjustment across all 20 tests, not the
 # within-contrast adjusted values that mroast also reports.
@@ -428,9 +428,9 @@ sensitivity$FDR_Mixed_Global <- p.adjust(sensitivity$PValue.Mixed, method = "BH"
 sensitivity$Signed_LogP <- ifelse(sensitivity$Direction == "Down", -1, 1) *
   -log10(pmax(sensitivity$PValue, .Machine$double.xmin))
 sensitivity$Significance <- ifelse(sensitivity$FDR_Global < PANEL_SIGNIFICANCE, "*", "")
-write.csv(sensitivity, file.path(tables_dir, "09_FIG5C_Five_Set_Sensitivity_ROAST.csv"), row.names = FALSE)
+write.csv(sensitivity, file.path(tables_dir, "09_FIG6C_Five_Set_Sensitivity_ROAST.csv"), row.names = FALSE)
 
-# Figure 5b also starts from the original 12 sample measurements.
+# Figure 6b also starts from the original 12 sample measurements.
 # Group expression is the arithmetic mean of the 3 normalized log2 samples.
 ak_genes <- c("AK1", "AK2", "AK3", "AK4", "AK5", "AK7", "AK8", "AK9")
 if (!setequal(rownames(expr)[set_indices[["AK_activity"]]], ak_genes))
@@ -450,9 +450,9 @@ z <- sapply(groups_for_plot, function(gr)
   rowMeans(ak_sample_z[, sample_info$Group == gr, drop = FALSE]))
 dimnames(z) <- dimnames(group_mean)
 write.csv(data.frame(Gene = ak_genes, group_mean, check.names = FALSE),
-          file.path(tables_dir, "10_FIG5B_Gene_Group_Mean_Log2.csv"), row.names = FALSE)
+          file.path(tables_dir, "10_FIG6B_Gene_Group_Mean_Log2.csv"), row.names = FALSE)
 write.csv(data.frame(Gene = ak_genes, z, check.names = FALSE),
-          file.path(tables_dir, "11_FIG5B_Gene_Group_Row_Z.csv"), row.names = FALSE)
+          file.path(tables_dir, "11_FIG6B_Gene_Group_Row_Z.csv"), row.names = FALSE)
 
 # Check the expected sample numbers, array representation and number of
 # statistical tests before drawing the figure. 
@@ -468,7 +468,7 @@ write.csv(data.frame(Check = c("TAC_cluster_count", "Gene_matrix_rows", "Biologi
               sum(sensitivity$FDR_Global < PANEL_SIGNIFICANCE))),
           file.path(tables_dir, "12_Run_QC_Summary.csv"), row.names = FALSE)
 
-# Plot Figure 5a from the newly calculated ROAST table. The x-axis shows
+# Plot Figure 6a from the newly calculated ROAST table. The x-axis shows
 # signed -log10(2-sided p), while symbol size indicates the fraction of
 # genes called active by ROAST. Dashed lines mark nominal p = 0.05,
 # asterisks indicate significance after correction over 4 contrasts.
@@ -527,15 +527,15 @@ for (i in seq_len(nrow(hc$merge))) {
   positions <- match(branch_members[[i]], published_gene_order)
   if (anyNA(positions) ||
       (max(positions) - min(positions) + 1L) != length(positions)) {
-    stop("Published Figure 5b order is incompatible with the Ward.D2 tree. ",
+    stop("Published Figure 6b order is incompatible with the Ward.D2 tree. ",
          "Review the input data; do not force a misleading dendrogram.")
   }
 }
 gene_order <- published_gene_order
 write.csv(data.frame(Position = seq_along(gene_order), Gene = gene_order,
                      Clustering = "Euclidean / Ward.D2",
-                     Display_Orientation = "Manuscript Figure 5b"),
-          file.path(tables_dir, "13_FIG5B_Clustered_Gene_Order.csv"), row.names = FALSE)
+                     Display_Orientation = "Manuscript Figure 6b"),
+          file.path(tables_dir, "13_FIG6B_Clustered_Gene_Order.csv"), row.names = FALSE)
 n <- length(gene_order)
 # Draw the verified Ward.D2 dendrogram beside the 8 expression rows.
 node_x <- vector("list", nrow(hc$merge))
@@ -594,7 +594,7 @@ pB <- (pD | pBheat) + plot_layout(widths=c(.55,3.7)) +
   plot_annotation(title="(b) GO:0004017 group-level expression",
     theme=theme(plot.title=element_text(face="bold",size=12.5,color="black")))
 
-# Figure 5c includes every tested GO term and contrast, including the
+# Figure 6c includes every tested GO term and contrast, including the
 # nonsignificant results. Its asterisks come only from the global BH results.
 pCdat <- sensitivity
 pCdat$Contrast_Label <- factor(pCdat$Contrast_Label, levels=CONTRASTS$Contrast_Label)
@@ -646,11 +646,11 @@ export_plot <- function(p, file, width, height) {
                   width=width,height=height,units="in",dpi=300,
                   compression="lzw",bg="white",limitsize=FALSE)
 }
-export_plot(pA,"Figure5a_Primary_AK_ROAST",8.5,5)
-export_plot(pB,"Figure5b_AK_Eight_Genes_Group_Z_WARD",9.2,5)
-export_plot(pC,"Figure5c_Nucleotide_Kinase_Sensitivity",12,5.1)
+export_plot(pA,"Figure6a_Primary_AK_ROAST",8.5,5)
+export_plot(pB,"Figure6b_AK_Eight_Genes_Group_Z_WARD",9.2,5)
+export_plot(pC,"Figure6c_Nucleotide_Kinase_Sensitivity",12,5.1)
 p_full <- (pA | pB) / pC + plot_layout(heights=c(1.05,.9))
-export_plot(p_full,"Figure5_Combined",17,10)
+export_plot(p_full,"Figure6_Combined",17,10)
 
 write.csv(data.frame(
     Input_Type=c("TAC normalized 12-sample expression", "Specified GO:MF gene sets"),
@@ -659,18 +659,18 @@ write.csv(data.frame(
     file.path(out_dir,"SOURCE_Provenance.csv"),row.names=FALSE)
 writeLines(capture.output(sessionInfo()),file.path(out_dir,"R_sessionInfo.txt"))
 writeLines(c(
-  "Figure 5 analysis of original TAC normalized per-sample expression.",
+  "Figure 6 analysis of original TAC normalized per-sample expression.",
   "No precomputed ROAST statistics enter the calculations.",
   "Four prespecified contrasts; GO:0004017 primary set; five related GO:MF sets.",
   "limma ROAST/mROAST nrot=9999; set.statistic='mean'; random seeds recorded in script.",
   "Primary p is two-sided (UpOrDown), BH across four primary contrasts.",
   "Sensitivity p is two-sided directional PValue; BH across twenty tests.",
   "Eight-gene heatmap: gene-wise Z across all 12 biological samples, then group means of Z.",
-  "Figure 5b: Euclidean Ward.D2 clustering; manuscript branch orientation verified against the tree.",
+  "Figure 6b: Euclidean Ward.D2 clustering; manuscript branch orientation verified against the tree.",
   "A single multi-symbol NME1/NME2 TAC cluster is mapped only when the frozen reference marks exactly one represented alias; check mapping audit.",
   "Gene sets are fixed GO annotation memberships, not defined using DEG p or FC."
-),file.path(out_dir,"README_Figure5_Methods.txt"))
-message("Figure 5 tables: ", tables_dir)
-message("Figure 5 plots: ", plots_dir)
+),file.path(out_dir,"README_Figure6_Methods.txt"))
+message("Figure 6 tables: ", tables_dir)
+message("Figure 6 plots: ", plots_dir)
 if (interactive() && .Platform$OS.type=="windows")
   try(shell.exec(normalizePath(plots_dir,winslash="\\")),silent=TRUE)

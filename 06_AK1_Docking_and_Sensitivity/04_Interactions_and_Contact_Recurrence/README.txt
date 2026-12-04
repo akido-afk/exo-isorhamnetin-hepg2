@@ -2,11 +2,11 @@
 Which AK1 residues contact the representative pose and recur across the dominant pose family?
 
 PAPER PANELS
-Figure 8b,d; Figure S14b,c; Figure S15a–c. These panels show the representative interaction map, recurrent polar distances, broad/polar contact recurrence and ISO–AP5 footprint overlap.
-Figure 8b, Figure 8d, Figure S14b, Figure S14c, Figure S15a, Figure S15b, Figure S15c
+Figure 9b,d; Figure S14b,c; Figure S15a–c. These panels show the representative interaction map, recurrent polar distances, broad/polar contact recurrence and ISO–AP5 footprint overlap.
+Figure 9b, Figure 9d, Figure S14b, Figure S14c, Figure S15a, Figure S15b, Figure S15c
 
 CONTENTS
-Polar_Contacts_Recurrence_and_AP5_Overlap [Fig8bd_FigS14bc_FigS15abc].txt — source code and execution instructions
+Polar_Contacts_Recurrence_and_AP5_Overlap [Fig9bd_FigS14bc_FigS15abc].txt — source code and execution instructions
 code/ — Python, R, batch and PyMOL scripts
 inputs/ — molecular structures and input datasets where applicable
 results/ — saved docking results and numerical analyses

@@ -1,5 +1,5 @@
 # ============================================================
-# FIGURE 8 — PANEL E
+# LEGACY DOCKING — PANEL E
 # Pairwise RMSD heatmap of AK1–ISO best poses
 # ============================================================
 

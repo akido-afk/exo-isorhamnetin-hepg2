@@ -9,7 +9,7 @@
 # It also uses R or RStudio using source(file.choose(), encoding = "UTF-8").
 #
 # Figure S4.1 shows the upregulated genes and S4.2 shows the downregulated genes. 
-# Unlike the main Figure 4 panels, which display the top 50 genes, these
+# Unlike the main Figure 5 panels, which display the top 50 genes, these
 # supplementary maps include every gene overlapping at least one selected
 # Hallmark, GO or KEGG term. Each direction is divided into 2 parts so that
 # the individual gene labels and annotation columns remain legible.
@@ -32,7 +32,7 @@
 #
 # We rebuild the feature evidence directly from these files, retain genes at
 # nominal p < 0.05 and absolute linear fold change >= 1.30 and select GO/KEGG
-# terms separately for UP and DOWN using the same rules as Figure 4. The 6
+# terms separately for UP and DOWN using the same rules as Figure 5. The 6
 # Hallmark sets for each direction remain fixed. The code then calculates gene
 # recurrence across the selected terms and generates the S4 panels.
 #
@@ -167,7 +167,7 @@ if (any(abs(pair_exo - mu[["EXO-ISO Avg (log2)"]]) > 1e-8) ||
 }
 
 # Assemble the expression and comparison fields needed for the recurrence
-# analysis. This is a Figure 4-specific subset, not the full Figure 3 table.
+# analysis. This is a Figure 5-specific subset, not the full Figure 4 table.
 evidence <- data.frame(
   ID = samples$ID,
   Gene_symbol_Tac = as.character(samples[["Gene Symbol"]]),
@@ -180,7 +180,7 @@ evidence <- data.frame(
   check.names = FALSE, stringsAsFactors = FALSE
 )
 # Keep TAC's FDR values for reference when available. The manuscript's
-# Figure 4 gene filter uses the nominal comparison p-values though.
+# Figure 5 gene filter uses the nominal comparison p-values though.
 if ("FDR P-val" %in% names(pair)) {
   evidence$EXO_vs_Ctrl_FDR <- as_tac_numeric(pair[["FDR P-val"]],
                                              "EXO-vs-Ctrl FDR P-val")
@@ -199,7 +199,7 @@ dir.create(prepared_dir, recursive = TRUE, showWarnings = FALSE)
 input_file <- file.path(prepared_dir, sprintf(
   "08_All_Feature_Analysis_Evidence_%d.csv", nrow(evidence)))
 write.csv(evidence, input_file, row.names = FALSE, na = "")
-message("Prepared Figure 4 expression/statistics table: ", input_file)
+message("Prepared Figure 5 expression/statistics table: ", input_file)
 message("Exact cluster IDs joined: ", nrow(evidence))
 message("Now continuing automatically into directional GO/KEGG/Hallmark analysis.")
 rm(samples, groups, pair)
@@ -227,7 +227,7 @@ write.csv(data.frame(
   Input = c("Per-sample TAC", "Group-mean TAC", "EXO-vs-Ctrl TAC", "Frozen GO"),
   File = c(samples_file, group_file, pair_file, go_file),
   stringsAsFactors = FALSE
-), file.path(out_dir, "Figure4_Source_Provenance.csv"), row.names = FALSE)
+), file.path(out_dir, "Figure5_Source_Provenance.csv"), row.names = FALSE)
 message("Results will be saved in: ", normalizePath(out_dir, winslash = "/"))
 
 # These are the thresholds and term counts used for the manuscript figures.
@@ -377,7 +377,7 @@ include <- list(
      "ether lipid","arachidonic acid","linoleic acid","cholesterol","bile secretion","bile acid","retinol",
      "steroid","xenobiotics","drug metabolism","cytochrome p450","glutathione","abc transporters","peroxisome"))
 
-# Preserve the 6 Hallmark sets used to frame each direction in Figure 4.
+# Preserve the 6 Hallmark sets used to frame each direction in Figure 5.
 # Unlike the GO/KEGG collections, these are not chosen afresh by ORA rank.
 FIXED_HALLMARKS <- list(
   UP = c(
@@ -452,7 +452,7 @@ make_annotation <- function(selected,genes) {
 run_direction <- function(dir) {
   genes <- representatives$Gene[representatives$Direction == dir]
   if (!length(genes)) stop("No ",dir," genes pass the DEG criteria.")
-  prefix <- file.path(out_dir,paste0("FIG4_",dir))
+  prefix <- file.path(out_dir,paste0("FIG5_",dir))
 
   # Hallmark uses the defined 6 sets: GO and KEGG are tested against all
   # eligible background genes, separately for UP and DOWN.
@@ -540,7 +540,7 @@ run_direction <- function(dir) {
   cnt<-cnt[order(-cnt$Total_Hits,-cnt$Hallmark_Hits,-cnt$KEGG_Hits,
                  -cnt$GO_BP_Hits,-cnt$GO_MF_Hits,-cnt$GO_CC_Hits,cnt$Gene),,drop=FALSE]
   # Retain the entire recurrence-positive list for S4, not just the first
-  # 50 genes displayed in the main Figure 4 panels.
+  # 50 genes displayed in the main Figure 5 panels.
   if (nrow(cnt) < 2L) stop("Fewer than two recurrence-positive genes: ", dir)
   matched_rep <- match(cnt$Gene, representatives$Gene)
   if (anyNA(matched_rep)) stop("Missing representative TAC feature for ", dir)
@@ -567,9 +567,9 @@ up <- run_direction("UP")
 down <- run_direction("DOWN")
 # 7. Record input/output checks and the R package versions
 write.csv(data.frame(Metric=c("All_TAC_features","Unambiguous_gene_universe","Pass_FC1p30_feature_total",
-          "UP_rep_genes","DOWN_rep_genes","UP_Figure4_count","DOWN_Figure4_count"),
+          "UP_rep_genes","DOWN_rep_genes","UP_Figure5_count","DOWN_Figure5_count"),
           Value=c(nrow(e),N,sum(e$pass),sum(representatives$Direction=="UP"),sum(representatives$Direction=="DOWN"),nrow(up),nrow(down))),
-          file.path(out_dir,"FINAL_Figure4_Run_QC.csv"),row.names=FALSE)
+          file.path(out_dir,"FINAL_Figure5_Run_QC.csv"),row.names=FALSE)
 writeLines(capture.output(sessionInfo()),file.path(out_dir,"R_sessionInfo.txt"))
 message("Directional recurrence tables saved to: ", normalizePath(out_dir,winslash="/"))
 
@@ -591,7 +591,7 @@ PLOT_WIDTH <- 26
 CLUSTER_WITHIN_PANEL <- TRUE
 
 read_csv <- function(file) {
-  if (!file.exists(file)) stop("Missing Figure 4 result: ", basename(file), call. = FALSE)
+  if (!file.exists(file)) stop("Missing Figure 5 result: ", basename(file), call. = FALSE)
   read.csv(file, check.names = FALSE, stringsAsFactors = FALSE,
            fileEncoding = "UTF-8-BOM")
 }
@@ -604,7 +604,7 @@ if (!all(c("Gene", "ID", "log2FC", "p", "Direction") %in% names(reps))) {
   stop("The representative-feature file is missing required columns.")
 }
 if (anyDuplicated(reps$Gene) || anyDuplicated(reps$ID)) {
-  stop("Expected one representative feature per gene in the Figure 4 results.")
+  stop("Expected one representative feature per gene in the Figure 5 results.")
 }
 prepared <- file.path(RESULTS, "prepared_input", "08_All_Feature_Analysis_Evidence_21448.csv")
 if (!file.exists(prepared)) {
@@ -710,7 +710,7 @@ make_s4_plot <- function(panel, direction, part, total_parts, n_total) {
     src_cols <- which(startsWith(colnames(binary), paste0(src, ": ")))
     if (length(src_cols) == 0L) next
     m <- binary[, src_cols, drop = FALSE]
-   # Use the same collection colors as Figure 4, white marks no membership
+   # Use the same collection colors as Figure 5, white marks no membership
    # in the corresponding selected term.
     m2 <- matrix(ifelse(m > 0, "1", "0"), nrow = nrow(m), ncol = ncol(m),
                  dimnames = dimnames(m))
@@ -766,7 +766,7 @@ make_s4_plot <- function(panel, direction, part, total_parts, n_total) {
 }
 
 prepare_direction <- function(direction) {
-  prefix <- file.path(RESULTS, paste0("FIG4_", direction))
+  prefix <- file.path(RESULTS, paste0("FIG5_", direction))
   ranked <- read_csv(paste0(prefix, "_ALL_Ranked_Gene_Hits.csv"))
   selected <- read_csv(paste0(prefix, "_Selected_Terms.csv"))
   long <- read_csv(paste0(prefix, "_Gene_Term_Membership_LONG.csv"))
@@ -787,7 +787,7 @@ prepare_direction <- function(direction) {
   }
   if (any(ranked$Total_Hits <= 0)) stop(direction, ": ranked table contains zero-hit genes.")
 
-  # Keep the selected terms in Figure 4 collection order for a consistent
+  # Keep the selected terms in Figure 5 collection order for a consistent
   # display across both directions and across the split parts.
   selected <- selected[order(match(selected$Source, sources)), , drop = FALSE]
   term_labels <- paste(selected$Source, selected$Description, sep = ": ")
@@ -813,7 +813,7 @@ prepare_direction <- function(direction) {
   # membership matrix before producing any plot.
   for (nm in count_cols) {
     if (!identical(as.integer(col_sums[, nm]), as.integer(ranked[[nm]]))) {
-      stop(direction, ": ", nm, " does not match Figure 4 membership evidence.")
+      stop(direction, ": ", nm, " does not match Figure 5 membership evidence.")
     }
   }
 
@@ -890,7 +890,7 @@ writeLines(c(
   "Supplementary Figure S4.2: DOWN recurrence-positive genes (two parts).",
   "Source: original TAC exports, processed in this script.",
   "Method: rebuild evidence from original TAC comparison exports; linear FC >= 1.30, nominal p < 0.05.",
-  "The same predefined Hallmarks and symmetric metabolic GO/KEGG term-selection rules as current Figure 4.",
+  "The same predefined Hallmarks and symmetric metabolic GO/KEGG term-selection rules as current Figure 5.",
   "Each recurrence-positive gene appears once across the two parts for its direction.",
   "The plotted genes have at least one selected term membership; full DEG tables are separately exported.",
   "Rank halves are defined before within-panel Ward.D2 clustering.",
